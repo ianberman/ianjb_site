@@ -6,7 +6,7 @@ enableToc: false
 
 <section class="project-entry">
   <div class="project-body">
-    <p><a href="https://despelotegame.com">despelote</a><br />
+    <p><a href="https://despelote.game">despelote</a><br />
     Video game for PC/Mac and consoles<br />
     Interactive audio design, with a focus on urban ambience reproduction and improvisational dialogue.</p>
     <div class="mobile-collapsible">
@@ -25,7 +25,7 @@ enableToc: false
     </div>
   </div>
   <div class="project-media">
-    <a href="https://despelotegame.com">
+    <a href="https://despelote.game">
       <img src="images/despelote.jpg" alt="despelote key art" loading="lazy" />
     </a>
     <a href="https://igf.com/finalists-and-winners">
@@ -47,7 +47,7 @@ enableToc: false
           </a>
       </span>
       <span class="project-subentry project-subentry--gap">
-        2024 : <a href="https://www.kw-berlin.de/en/exhibitions/holly-herndon-and-mat-dryhurst-starmirror">
+        2024 : <a href="https://www.serpentinegalleries.org/whats-on/holly-herndon-mat-dryhurst-the-call/">
           The Call - Serpentine Gallery, London
         </a>
       </span>
