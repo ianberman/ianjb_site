@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - v4 # the branch’s name until December 2026
 
 permissions:
   contents: read
