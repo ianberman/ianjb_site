@@ -25,7 +25,7 @@ const Visits = (() => {
   if (isRealSite) {
     window.goatcounter = { endpoint: 'https://ianjb.goatcounter.com/count', no_onload: true }
     const script = document.createElement('script')
-    script.src = '/goatcounter.js'
+    script.src = '/scripts/goatcounter.js'
     script.onload = () => waiting.forEach(send)
     document.head.append(script)
   }

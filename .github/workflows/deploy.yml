@@ -3,7 +3,8 @@ name: Publish ianjb.com
 on:
   push:
     branches:
-      - v4
+      - main
+      - v4 # the branch’s name until December 2026
 
 permissions:
   contents: read
