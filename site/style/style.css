@@ -192,6 +192,10 @@ a, .link, .work-title {
 .text:has(.range) {
   --year-column: 5.8em;
 }
+/* a picture right below a list */
+.text > ul + p:has(> .framed) {
+  margin-top: var(--s3);
+}
 /* what Ian did stands below the rest of a line. In the file it follows after a full stop */
 .dated :is(.entry, .role) {
   display: block;
