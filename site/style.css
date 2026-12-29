@@ -1,0 +1,1022 @@
+/* The look of the site. Colours, type sizes and spaces are set once, at the top. The style guide shows
+   them and reads them from this file. */
+
+@font-face {
+  font-family: Lora;
+  src: url(fonts/lora.woff2) format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Lora;
+  src: url(fonts/lora-italic.woff2) format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  --paper: #ede2c9;
+  --ink: #2d2418;
+  --grey: #69583f;
+  --blue: #1736ff;
+  --marker: #b4baf2;
+  --sheet: #f7efdd;
+
+  /* 26, 19, 16, 15 and 14 px, unless the reader has set their browser to larger text */
+  --t-title: 1.625rem;
+  --t-sub: 1.1875rem;
+  --t-body: 1rem;
+  --t-small: .9375rem;
+  --t-box: .875rem;
+  --t-credit: .75rem; /* only the credit of a clip */
+
+  --s1: 5px;
+  --s2: 14px;
+  --s3: 26px;
+  --s4: 38px;
+  --s5: 52px;
+
+  --year-column: 3.3em; /* in a text with a list that has 2024–2025 in it, it's wider */
+  --list-indent: 14px; /* of a list with years below its heading */
+}
+
+/* --- basics */
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scrollbar-gutter: stable; /* or a short page, without a scrollbar, would stand further to the right */
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: var(--t-body)/1.5 Lora, Georgia, serif;
+  overflow-x: clip;
+  overflow-wrap: break-word;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+picture { /* only there to choose the file */
+  display: contents;
+}
+video {
+  display: block;
+  max-width: 100%;
+  max-height: 420px;
+}
+button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+h1, h2, h3, h4, p, ul {
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: inherit;
+}
+ul {
+  list-style: none;
+}
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* --- words. Blue: you can click it, also after you have been there. Bold: the name of a work, or the menu. Grey italic: section names, and
+   facts about a work */
+
+a, .link, .work-title {
+  color: var(--blue);
+  text-decoration: none;
+}
+.work-title, nav {
+  font-weight: 600;
+}
+.soft, .section-name, .year {
+  color: var(--grey);
+  font-style: italic;
+}
+.year {
+  font-style: normal; /* so that it doesn't look like the name of a section */
+}
+.soft a {
+  font-style: normal;
+}
+/* the number of a note: no drawn line, there are too many. The padding makes it easier to hit with a finger */
+.note-number {
+  padding: .45em .1em;
+  margin: 0 -.1em;
+  border-radius: 2px;
+}
+.note-number[aria-current] {
+  background: linear-gradient(var(--marker), var(--marker)) center / 100% 1.3em no-repeat;
+}
+.section-name {
+  margin-bottom: var(--s2);
+}
+.title {
+  font-size: var(--t-title);
+  line-height: 1.2;
+  font-weight: 600;
+}
+.subtitle {
+  font-size: var(--t-sub);
+  line-height: 1.25;
+  font-weight: 600;
+}
+.text p + p, .facts + p {
+  margin-top: .5em;
+}
+.facts > p::first-letter {
+  text-transform: uppercase;
+}
+.context {
+  margin-bottom: var(--s3); /* apart from the essay itself */
+}
+.text .facts p + :is(p, div) {
+  margin-top: 1px;
+}
+
+/* what else can stand in a text */
+.text > :is(ul, ol, blockquote, pre), .text p:has(> .framed) {
+  margin: .5em 0;
+}
+.text > :is(h2, h3, h4):not(.subtitle) {
+  margin: var(--s3) 0 .3em;
+  color: var(--grey);
+  font-style: italic;
+}
+.text > ul li {
+  padding-left: 14px;
+  text-indent: -14px;
+}
+.text > ul li::before {
+  content: "– ";
+  color: var(--grey);
+}
+.text > ul .dated {
+  position: relative;
+  padding-left: calc(var(--list-indent) + var(--year-column));
+  text-indent: 0;
+}
+.text > ul .dated::before {
+  content: none;
+}
+.text > .awards:not(:last-child) {
+  margin-bottom: var(--s3);
+}
+.text > ul .dated + .dated {
+  margin-top: 3px;
+}
+.dated .year {
+  position: absolute;
+  left: var(--list-indent);
+}
+.text:has(.range) {
+  --year-column: 5.8em;
+}
+/* what Ian did stands below the rest of a line. In the file it follows after a full stop */
+.dated :is(.entry, .role) {
+  display: block;
+}
+.dated .stop {
+  display: none;
+}
+/* no single word on a last line */
+.caption, figcaption, .facts > * {
+  text-wrap: pretty;
+}
+.dated, .show, .title, .subtitle {
+  text-wrap: balance;
+}
+.text .dated blockquote {
+  text-wrap: pretty;
+  margin: 2px 0 6px;
+  padding-left: 0; /* italic is enough, and an indent costs lines */
+}
+.text > ol, .text blockquote {
+  padding-left: 22px;
+}
+.text > ol .and-more {
+  list-style: none;
+}
+.text > ol:has(.and-more) {
+  text-wrap: balance;
+}
+/* a long list, such as a tracklist: room for numbers of two digits, and no single word on a last line */
+.text > ol:has(> :nth-child(10)) {
+  padding-left: 31px;
+  text-wrap: balance;
+}
+.text blockquote {
+  margin-right: 0;
+  font-style: italic;
+}
+strong {
+  font-weight: 600;
+}
+.caption {
+  display: block;
+  padding: 5px 6px 0;
+  font-size: var(--t-box);
+  line-height: 1.35;
+}
+/* a row of links has gaps and no commas, and breaks between two links */
+.links a {
+  display: inline-block;
+  max-width: 100%;
+  margin-right: 1.4em;
+  overflow-wrap: anywhere; /* a web address in large letters can be wider than a phone */
+}
+.text > .related {
+  margin: var(--s3) 0;
+}
+/* three or more dated lists, below the text. The padding is there at the top of both columns, as a margin wouldn't be */
+.lists {
+  columns: 2 19em;
+  column-gap: 28px;
+  margin-top: calc(-1 * var(--s4));
+}
+.lists > .text {
+  break-inside: avoid;
+  padding-top: var(--s3);
+}
+.lists > .text > h2:first-child {
+  margin-top: 0;
+}
+.lists > .text > ul {
+  margin-bottom: 0;
+}
+.lists:has(.range) .text {
+  --year-column: 5.8em;
+}
+.text > hr {
+  margin: var(--s3) 0;
+  border: 0;
+}
+
+/* --- link underlines, drawn by ink.js: only while the mouse or the keyboard is on the link, or what it opens is
+   open. The same for every link: blue already says that it can be clicked */
+
+.underline {
+  padding-bottom: 4px;
+  background: 0 100%/120px 8px repeat-x;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+a:is(:hover, :focus-visible) .underline,
+[aria-expanded=true] .underline {
+  background-image: var(--underline-0);
+}
+
+/* a project's photo and title are one link: the mouse on either moves the outline and the underline. The
+   cross, the arrow and the speaker move by themselves. Each has three takes, shown in turn */
+.take + .take {
+  visibility: hidden;
+}
+@media (hover: hover) {
+  a:hover .underline {
+    animation: underlines 1.8s step-end infinite;
+  }
+  article:has(.main:hover) .main .underline {
+    background-image: var(--underline-0);
+    animation: underlines 1.8s step-end infinite;
+  }
+  :is(article:has(.main:hover) .thumb, .to-page:hover, :is(.close, .back a, #sound-switch):is(:hover, :focus-visible)) .take {
+    animation: first-take 1.8s step-end infinite;
+  }
+  :is(article:has(.main:hover) .thumb, .to-page:hover, :is(.close, .back a, #sound-switch):is(:hover, :focus-visible)) .take:nth-child(2) {
+    animation-name: second-take;
+  }
+  :is(article:has(.main:hover) .thumb, .to-page:hover, :is(.close, .back a, #sound-switch):is(:hover, :focus-visible)) .take:nth-child(3) {
+    animation-name: third-take;
+  }
+}
+@keyframes underlines {
+  0% { background-image: var(--underline-0) }
+  33% { background-image: var(--underline-1) }
+  66% { background-image: var(--underline-2) }
+}
+@keyframes first-take {
+  0% { visibility: hidden }
+  66% { visibility: visible }
+}
+@keyframes second-take {
+  0% { visibility: visible }
+  33% { visibility: hidden }
+}
+@keyframes third-take {
+  0% { visibility: hidden }
+  33% { visibility: visible }
+  66% { visibility: hidden }
+}
+@media (prefers-reduced-motion: reduce) {
+  .underline, .take {
+    animation: none !important;
+  }
+}
+
+/* --- drawings (ink.js) and the things they're drawn on */
+
+.ink {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 2;
+}
+.ink.under {
+  z-index: 0;
+}
+.ink .pen {
+  fill: none;
+  stroke: var(--pen-colour, var(--blue));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ink .marker {
+  fill: var(--marker);
+  fill-opacity: .46;
+}
+[data-fill=paper] > .ink .marker {
+  fill: var(--sheet);
+  fill-opacity: 1;
+}
+[data-fill=paper] .framed .marker {
+  fill-opacity: .6;
+}
+.framed {
+  display: block;
+  position: relative;
+  padding: var(--s1);
+}
+.framed > :is(img, video, iframe), .framed > picture > img, .words > span, .name-slip p {
+  position: relative;
+  z-index: 1;
+}
+.icon {
+  position: relative;
+  display: block;
+  width: 27px;
+  height: 21px;
+}
+.icon, .close span, .arrow {
+  --pen-colour: var(--blue) !important; /* icons don't get a shade of their own */
+}
+/* everything drawn that can't be clicked is grey: separators, a pop-down and the line to it, the lines beside a list of
+   posts, and pictures that aren't links. Only the page border is blue: it plays */
+.separator, .panel, .tether, .posts, .name-slip.no-link,
+:is(.picture, .text, .large) :not(a) > .framed, .large > .framed {
+  --pen-colour: var(--grey) !important;
+}
+.to-page > .framed { /* the picture in a pop-down leads to the page */
+  --pen-colour: var(--blue) !important;
+}
+.separator {
+  position: relative;
+  height: 12px;
+  margin: var(--s4) 0 var(--s3);
+}
+.posts {
+  position: relative;
+  margin-top: 8px;
+  padding-left: 22px;
+}
+.tether {
+  position: absolute;
+  width: 12px;
+}
+
+/* --- the page and its border (border.js) */
+
+.sheet {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: var(--s5) 60px; /* as much below the last line as above the first */
+}
+.sheet > canvas {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+}
+.on-border {
+  cursor: pointer;
+}
+#app {
+  position: relative;
+  z-index: 1;
+  overflow-anchor: none; /* site.js keeps the reader's place itself */
+}
+.wrap {
+  display: grid;
+  grid-template-columns: 256px minmax(0, 1fr);
+  gap: 0 46px;
+  max-width: 1240px;
+  margin: auto;
+}
+
+/* on phones: where a finger can play the border (listening.js) */
+.touch-edge {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  bottom: 0;
+  width: 44px;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.touch-edge.left {
+  left: 0;
+}
+.touch-edge.right {
+  right: 0;
+}
+.touch-edge:is(.top, .bottom) { /* between the other two. How deep: listening.js */
+  left: 44px;
+  right: 44px;
+  width: auto;
+  height: var(--touch-top);
+  bottom: auto;
+}
+.touch-edge.bottom {
+  top: auto;
+  bottom: 0;
+  height: var(--touch-bottom);
+}
+/* what plays, like a small drop-down (credit.js) */
+.name-slip {
+  position: absolute;
+  z-index: 4;
+  width: max-content;
+  max-width: 215px;
+  padding: 6px 12px 8px;
+}
+.name-slip, .name-slip .subtitle {
+  font-size: var(--t-credit);
+  line-height: 1.35;
+}
+.name-slip:not(.no-link) {
+  cursor: pointer;
+}
+@media (hover: none) {
+  #sound-switch {
+    margin: -13px;
+    padding: 13px;
+  }
+  .name-slip::after { /* easier to hit with a finger */
+    content: '';
+    position: absolute;
+    inset: -14px -5px;
+  }
+}
+
+/* --- the header: drawing, menu, speaker, bio */
+
+.side {
+  position: sticky;
+  top: var(--s5);
+  align-self: start;
+}
+.side img {
+  width: 256px;
+  aspect-ratio: 1100/506;
+}
+.logo {
+  width: fit-content;
+}
+.logo .underline {
+  display: block;
+  margin-bottom: -4px;
+}
+.side nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 10px 0 var(--s2);
+}
+/* the first line of a subpage: as large as “major projects”, the first line of the home page, and level with it */
+.back {
+  margin-bottom: var(--s2);
+}
+.back a {
+  display: inline-block;
+  margin: -6px 0;
+  padding: 6px 0; /* easier to hit with a finger */
+}
+.arrow {
+  position: relative;
+  display: inline-block;
+  width: 17px;
+  height: 14px;
+  margin-right: 6px;
+  vertical-align: -2px;
+}
+.bio {
+  max-width: 600px;
+  font-size: var(--t-small);
+}
+.dial {
+  position: relative;
+  display: flex;
+}
+.undecided { /* for a moment, so that the speaker doesn't change before the reader's eyes */
+  visibility: hidden;
+}
+#sound-switch {
+  margin: -10px;
+  padding: 10px;
+}
+/* the dial lies invisibly on the speaker: it's only for the keyboard and screen readers */
+#dial {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.dial:has(#dial:focus-visible) {
+  outline: 2px solid var(--blue);
+  outline-offset: 7px;
+  border-radius: 2px;
+}
+
+/* --- major projects */
+
+.major {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(260px, 34%);
+  gap: 28px;
+  margin-bottom: var(--s4);
+}
+.thumb {
+  display: block;
+  width: 100%;
+  align-self: start;
+  color: inherit;
+}
+.thumb img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+.major > .thumb {
+  grid-area: 1/2;
+}
+.major > div {
+  grid-area: 1/1;
+}
+.summary {
+  max-width: 35em;
+  margin: 2px 0 8px;
+}
+/* the line about a part of a project, below “also from …” */
+.part {
+  max-width: 35em;
+  margin: 0 0 8px var(--list-indent);
+}
+.list {
+  font-size: var(--t-small);
+  line-height: 1.45;
+}
+.list li {
+  padding: 2px 0;
+}
+/* below a heading, lists are indented like those of awards and exhibitions, and as large */
+.solo .section-name {
+  margin-bottom: .3em;
+}
+.solo .list {
+  margin-left: var(--list-indent);
+  font-size: inherit;
+}
+.solo .section-name + .posts {
+  margin-top: 0;
+}
+.show {
+  display: grid;
+  grid-template-columns: 5.8em minmax(0, 1fr);
+}
+
+/* --- other work and writing */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(184px, 1fr));
+  gap: var(--s3) 24px;
+}
+.card {
+  font-size: var(--t-small);
+  line-height: 1.42;
+}
+.card p {
+  text-wrap: balance; /* no single word on a last line */
+}
+.card .thumb {
+  margin-bottom: 9px;
+}
+.card h3 {
+  margin-bottom: 4px;
+}
+.card .framed, .card .words {
+  aspect-ratio: 4/3;
+}
+.card .thumb img {
+  aspect-ratio: auto;
+  height: 100%;
+}
+.words {
+  display: block;
+  position: relative;
+  padding: 18px 20px 16px;
+  font-size: var(--t-box);
+  line-height: 1.42;
+}
+.words > span:not(.placeholder) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  overflow: hidden;
+}
+
+/* titles of essays are long. All of it stands on the page of the essay */
+.card.writing h3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+/* the first paragraph of an essay or a post in its pop-down */
+.start-of-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 8;
+  overflow: hidden;
+  margin: var(--s2) 0;
+}
+
+/* --- text beside its picture: in pop-downs and on a work's own page */
+
+.detail {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(290px, 40%);
+  gap: 6px 28px;
+  align-items: start;
+}
+.solo .detail {
+  grid-template-columns: minmax(0, 1fr) min(340px, 42%);
+  margin-bottom: var(--s4);
+}
+/* the space below a work is the same, whatever it ends with */
+.solo > .detail > .text > :last-child {
+  margin-bottom: 0;
+}
+/* nothing below the last line of a page: the space there belongs to .sheet */
+.solo > .detail:last-child, .solo > .detail:last-child > .text > :last-child, .solo > .detail:last-child .youtube:last-child {
+  margin-bottom: 0;
+}
+/* pictures in a text that use the column on the right: beside the text, or across both */
+.solo {
+  --right: min(340px, 42cqw);
+  container-type: inline-size;
+}
+.solo .text {
+  display: flow-root;
+}
+.side-picture, .wide-picture {
+  display: block;
+  margin-right: calc(-28px - var(--right));
+}
+.side-picture {
+  float: right;
+  clear: right; /* two in a row stand below each other */
+  width: var(--right);
+}
+.side-picture + .side-picture, p:has(> .side-picture) + p > .side-picture {
+  padding-top: var(--s2);
+}
+.wide-picture {
+  clear: both;
+  padding-top: var(--s2);
+}
+.youtube {
+  display: block;
+  margin: .5em 0;
+}
+.detail .youtube > .framed {
+  width: auto;
+}
+.youtube iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  border: 0;
+}
+.enlarge {
+  display: block;
+  cursor: zoom-in;
+}
+.large {
+  max-width: 94vw;
+  max-height: none;
+  padding: 15px 54px 17px 22px;
+  border: 0;
+  background: var(--sheet);
+  color: var(--ink);
+  cursor: zoom-out;
+}
+.large::backdrop {
+  background: color-mix(in srgb, var(--ink) 45%, transparent);
+}
+.large .framed {
+  width: fit-content;
+  margin: auto;
+}
+.large img {
+  width: auto;
+  max-width: 100%;
+  max-height: 80vh;
+}
+.detail.no-picture:not(:has(.side-picture)) {
+  grid-template-columns: minmax(0, 600px);
+}
+.detail .picture {
+  display: flex;
+  justify-content: flex-end;
+  margin: 3px 0 0;
+}
+.to-page {
+  display: block;
+}
+.detail .framed {
+  width: fit-content;
+}
+.detail .picture img {
+  width: auto;
+  max-height: 200px;
+}
+.solo .detail .picture img {
+  max-height: 420px;
+}
+.picture figcaption {
+  width: 0; /* as wide as the picture, however long the text */
+  min-width: 100%;
+  padding: 5px 6px 0;
+  font-size: var(--t-box);
+  line-height: 1.35;
+}
+.solo .title {
+  margin-bottom: 6px;
+}
+
+.panel {
+  grid-column: 1/-1;
+  position: relative;
+  margin: 0 0 6px;
+  padding: 15px 54px 17px 22px;
+  font-size: var(--t-small);
+  line-height: 1.45;
+}
+.major + .panel {
+  margin: calc(var(--s3) - var(--s4)) 0 var(--s4);
+}
+.close-corner {
+  position: sticky;
+  top: var(--s2);
+  z-index: 4;
+  display: flex;
+  justify-content: flex-end;
+  height: 0;
+}
+.close {
+  position: relative;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  margin: -7px -44px 0 0;
+}
+.close span {
+  position: absolute;
+  inset: 9px;
+}
+
+/* these get the focus so that screen readers start there, not to be used */
+.title:focus, .panel:focus, .content:focus {
+  outline: none;
+}
+
+/* --- prototype only: gone on the real site */
+
+.placeholder {
+  display: block;
+}
+.placeholder i {
+  display: block;
+  height: 6px;
+  margin: 8px 0;
+  border-radius: 3px;
+  background: var(--grey);
+  opacity: .28;
+}
+.note {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: #ffd976;
+  color: #5d3f00;
+  font: 13px/1.3 system-ui, sans-serif;
+}
+
+/* --- smaller windows */
+
+@media (max-width: 1100px) {
+  .sheet {
+    padding: 46px 48px;
+  }
+  .wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .side {
+    position: static;
+    display: grid;
+    grid-template-columns: 256px minmax(0, 1fr);
+    gap: 0 28px;
+    margin-bottom: var(--s4);
+  }
+  .side nav {
+    grid-row: 2;
+    margin-bottom: 0;
+  }
+  .bio {
+    grid-row: 1/3;
+    grid-column: 2;
+    align-self: center;
+  }
+}
+
+/* Phones: the same steps of space, smaller. The drawing is in the middle, and text runs around the photo of a
+   major project instead of staying beside it */
+@media (max-width: 640px) {
+  :root {
+    --s2: 10px;
+    --s3: 18px;
+    --s4: 22px;
+    --s5: 24px;
+    --list-indent: 12px;
+  }
+  .sheet {
+    padding: var(--s5) 21px;
+  }
+  .framed {
+    padding: 4px;
+  }
+  .touch-edge {
+    width: 21px; /* ends where the text and its links begin */
+  }
+  .touch-edge:is(.top, .bottom) {
+    left: 21px;
+    right: 21px;
+  }
+  .side {
+    display: block;
+  }
+  .side img, .logo {
+    margin-inline: auto;
+  }
+  .side nav {
+    justify-content: center;
+    gap: 40px;
+    margin: 6px 0 var(--s2);
+  }
+  .major {
+    display: block;
+  }
+  .major > .thumb { /* the picture first, as wide as the text and as flat as on a computer */
+    margin-bottom: 5px;
+  }
+  .separator:has(+ .section-name) {
+    margin-bottom: var(--s2);
+  }
+  .summary {
+    margin-bottom: 4px;
+  }
+  .list li {
+    padding: 3px 0;
+  }
+  .show {
+    grid-template-columns: 5.6em minmax(0, 1fr);
+  }
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 14px;
+  }
+  .card .thumb {
+    margin-bottom: 5px;
+  }
+  .card h3 {
+    margin-bottom: 1px;
+  }
+  .card .framed, .card .words {
+    aspect-ratio: 3/2;
+  }
+  .words {
+    padding: 11px 13px 9px;
+  }
+  .words > span:not(.placeholder) {
+    -webkit-line-clamp: 4;
+  }
+  .panel {
+    padding: 12px 14px 14px;
+  }
+  .start-of-text {
+    -webkit-line-clamp: 11;
+  }
+  .close {
+    margin-right: -6px;
+  }
+  .panel .text::before { /* room for the cross beside the first line */
+    content: '';
+    float: right;
+    width: 28px;
+    height: 1.4em;
+  }
+  .detail, .solo .detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .detail .picture {
+    display: block;
+    margin-top: 6px;
+  }
+  .detail:has(.title) .picture {
+    order: -1; /* a page opens with its picture, which would otherwise come after a long text */
+  }
+  .side-picture, .wide-picture {
+    float: none;
+    width: auto;
+    margin-right: 0;
+    padding-top: 0;
+  }
+  .detail .framed {
+    width: auto;
+  }
+  /* as wide as the text already */
+  .side-picture > a {
+    pointer-events: none;
+  }
+  .side-picture > a > .framed {
+    --pen-colour: var(--grey) !important;
+  }
+  .detail .picture img, .solo .detail .picture img {
+    width: 100%;
+    max-height: none;
+  }
+}
+
+/* --- for people who set their own colours or ask for more contrast, and for paper */
+
+@media (forced-colors: active) {
+  .link, .work-title a {
+    color: LinkText;
+  }
+  .ink .pen {
+    stroke: CanvasText;
+  }
+  .ink .marker {
+    fill: Canvas !important;
+  }
+}
+@media (prefers-contrast: more) {
+  a .underline {
+    background-image: var(--underline-0);
+  }
+}
+@media print {
+  .sheet > canvas, .close, #sound-switch {
+    display: none;
+  }
+}
