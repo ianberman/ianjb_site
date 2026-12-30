@@ -242,6 +242,9 @@ strong {
   font-size: var(--t-box);
   line-height: 1.35;
 }
+:is(.caption, figcaption):empty { /* the preview has one below every picture, to write in */
+  display: none;
+}
 /* a row of links has gaps and no commas, and breaks between two links */
 .links a {
   display: inline-block;
@@ -270,10 +273,6 @@ strong {
 }
 .lists:has(.range) .text {
   --year-column: 5.8em;
-}
-.text > hr {
-  margin: var(--s3) 0;
-  border: 0;
 }
 
 /* --- link underlines, drawn by ink.js: only while the mouse or the keyboard is on the link, or what it opens is
@@ -622,6 +621,9 @@ a:is(:hover, :focus-visible) .underline,
   display: grid;
   grid-template-columns: 5.8em minmax(0, 1fr);
 }
+.show .posts {
+  margin-top: 2px;
+}
 
 /* --- other work and writing */
 
@@ -726,6 +728,34 @@ a:is(:hover, :focus-visible) .underline,
 .wide-picture {
   clear: both;
   padding-top: var(--s2);
+}
+/* two in a row across both columns, from one paragraph */
+p:has(> .half-picture) {
+  clear: both;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 28px;
+  margin-right: calc(-28px - var(--right));
+  padding-top: var(--s2);
+}
+p:has(> .half-picture) > br {
+  display: none;
+}
+.half-picture > .caption {
+  text-wrap: balance; /* no single word on the last line */
+}
+/* only the second has a caption: it is for both, and stands below the row */
+.half-picture:not(:has(.caption:not(:empty))) + br + .half-picture {
+  display: contents;
+}
+.half-picture:not(:has(.caption:not(:empty))) + br + .half-picture > .caption {
+  grid-column: 1 / -1;
+}
+/* a divider next to pictures across both columns is as wide as they are */
+.solo .text > .separator:has(+ p > :is(.half-picture, .wide-picture)),
+.solo .text > p:has(> :is(.half-picture, .wide-picture)) + .separator {
+  clear: both;
+  margin-right: calc(-28px - var(--right));
 }
 .youtube {
   display: block;
@@ -869,11 +899,13 @@ a:is(:hover, :focus-visible) .underline,
     position: static;
     display: grid;
     grid-template-columns: 256px minmax(0, 1fr);
+    grid-template-rows: auto 1fr; /* a long bio doesn't move the menu */
     gap: 0 28px;
     margin-bottom: var(--s4);
   }
   .side nav {
     grid-row: 2;
+    align-self: start;
     margin-bottom: 0;
   }
   .bio {
@@ -987,6 +1019,16 @@ a:is(:hover, :focus-visible) .underline,
   }
   .detail .framed {
     width: auto;
+  }
+  p:has(> .half-picture) {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--s1);
+    margin-right: 0;
+    padding-top: 0;
+  }
+  .solo .text > .separator:has(+ p > :is(.half-picture, .wide-picture)),
+  .solo .text > p:has(> :is(.half-picture, .wide-picture)) + .separator {
+    margin-right: 0;
   }
   /* as wide as the text already */
   .side-picture > a {
