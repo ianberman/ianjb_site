@@ -349,6 +349,12 @@ function loadYouTube(link) {
   focusInPlace(player)
 }
 
+// --- recordings and videos in a text: one at a time
+
+app.addEventListener('play', ({ target }) => {
+  for (const other of app.querySelectorAll('audio, video')) if (other !== target) other.pause()
+}, true)
+
 // --- clicks and keys
 
 let lastOpener
